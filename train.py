@@ -206,9 +206,8 @@ def load_real_dt(prep):
 if __name__ == "__main__":
     prep = Preprocess(n_classes=len(orig_classes), class_map=orig_classes)
 
-    taco = Dataset("miniTACO", "./datasets/miniTACO", 28, orig_classes)
-    taco.from_raw("./datasets/miniTACOraw", prep.mantain, skew=True, normalize=True)
+    taco = Dataset("TACO", "./datasets/TACO", 28, orig_classes)
+    taco.from_raw("./datasets/TACOraw", prep.mantain, skew=True, normalize=True)
     taco.split(val=0.15, test=0.15)
-    taco.from_raw("./datasets/miniTACO", prep.r_crop_splited)
-    taco.train(orig_classes, "New-Results-Mini", base_model="yolo11s.pt", aug=False)
-    taco.train(orig_classes, "New-Results-Mini", base_model="yolo11s.pt", aug=True)
+    taco.from_raw("./datasets/TACO", prep.mantain)
+    taco.train_cnn(orig_classes, "Cnn-test", aug=False)
