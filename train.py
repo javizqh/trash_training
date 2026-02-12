@@ -180,22 +180,22 @@ def load_real_dt(prep):
     taco = Dataset("TACO", "./datasets/TACO", 28, orig_classes)
     taco.from_raw("./datasets/TACOraw", prep.mantain,skew=True, normalize=True)
     taco.split(val=0.15, test=0.15)
-    taco.from_raw("./datasets/TACO", prep.r_crop_splited, equal=True)
-    taco.train(orig_classes, "New-Results", base_model="yolo11s.pt",aug=True)
+    taco.from_raw("./datasets/TACO", prep.r_crop_splited)
+    taco.train(orig_classes, "New-Results2", base_model="yolo11s.pt",aug=True)
     real_dts.append(taco)
 
     ext_taco = Dataset("ExtendedTACO", "./datasets/ExtendedTACO", 28, orig_classes)
     ext_taco.from_raw("./datasets/ExtendedTACOraw", prep.mantain,skew=True, normalize=True)
     ext_taco.split(val=0.15, test=0.15)
-    ext_taco.from_raw("./datasets/ExtendedTACO", prep.r_crop_splited, equal=True)
-    ext_taco.train(orig_classes, "New-Results", base_model="yolo11s.pt",aug=True)
+    ext_taco.from_raw("./datasets/ExtendedTACO", prep.r_crop_splited)
+    ext_taco.train(orig_classes, "New-Results2", base_model="yolo11s.pt",aug=True)
     #real_dts.append(ext_taco)
 
     uav = Dataset("UAVWaste", "./datasets/UAVWaste", 28, orig_classes)
     uav.from_raw("./datasets/UAVWasteraw", prep.mantain)
     uav.split()
-    uav.from_raw("./datasets/UAVWaste", prep.r_crop_splited, equal=True)
-    uav.train(orig_classes, "New-Results", base_model="yolo11s.pt",aug=True)
+    uav.from_raw("./datasets/UAVWaste", prep.r_crop_splited)
+    uav.train(orig_classes, "New-Results2", base_model="yolo11s.pt",aug=True)
     real_dts.append(uav)
 
     return real_dts
@@ -238,15 +238,15 @@ def load_synth_dt(prep, fraction):
 
 
 if __name__ == "__main__":
-    prep = Preprocess(n_classes=len(orig_classes), class_map=orig_classes)
+    # prep = Preprocess(n_classes=len(orig_classes), class_map=orig_classes)
 
-    real_dts = load_real_dt(prep)
-    #synth_dts = load_synth_dt(prep, 0.1)
+    # real_dts = load_real_dt(prep)
+    # #synth_dts = load_synth_dt(prep, 0.1)
 
-    real = Dataset("UAVTACO", "./datasets/UAVTACO", 28, orig_classes)
-    real.from_datasets(real_dts)
-    real.get_distribution()
-    real.train(orig_classes, "New-Results-Equal", base_model="yolo11s.pt",aug=True)
+    # real = Dataset("UAVTACO", "./datasets/UAVTACO", 28, orig_classes)
+    # real.from_datasets(real_dts)
+    # real.get_distribution()
+    # real.train(orig_classes, "New-Results2", base_model="yolo11s.pt",aug=True)
     
     # for dt in real_dts:
     #     dt.delete()
@@ -262,3 +262,11 @@ if __name__ == "__main__":
 
     # for dt in synth_dts:
     #     dt.delete()
+
+
+    taco = Dataset("TACO", "./datasets/TACO", 28, orig_classes)
+    taco.from_raw("./datasets/TACOraw", prep.mantain,skew=True, normalize=True)
+    taco.split(val=0.15, test=0.15)
+    taco.from_raw("./datasets/TACO", prep.r_crop_splited)
+    taco.train(orig_classes, "TACO-test", base_model="yolo11s.pt",aug=True)
+    taco.train(orig_classes, "TACO-test", base_model="yolo11s.pt",aug=False)

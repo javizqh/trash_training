@@ -355,7 +355,7 @@ class Dataset:
         if not aug:
             model.train(
                 data=yaml_path,
-                epochs=1000,
+                epochs=200,
                 patience=100,
                 lr0=0.001,
                 lrf=0.001,
@@ -379,7 +379,7 @@ class Dataset:
         else:
             model.train(
                 data=yaml_path,
-                epochs=2000,
+                epochs=200,
                 patience=100,
                 lr0=0.001,
                 lrf=0.001,
