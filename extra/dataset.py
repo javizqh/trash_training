@@ -4,7 +4,7 @@ import shutil
 from iterstrat.ml_stratifiers import MultilabelStratifiedShuffleSplit
 import matplotlib
 
-# matplotlib.use("TKAgg")
+matplotlib.use("Agg")
 from matplotlib import pyplot as plt
 import numpy as np
 import pandas as pd
@@ -527,8 +527,8 @@ class Dataset:
         model.roi_heads.box_predictor = FastRCNNPredictor(in_features, num_classes)
         model.to(device)
 
-        num_epochs = 100
-        BATCH_SIZE = 8
+        num_epochs = 200
+        BATCH_SIZE = 32
         OUTPUT_DIR = "test"
         loss_dict = {"train_loss": [], "valid_loss": []}
 
