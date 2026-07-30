@@ -207,7 +207,7 @@ if __name__ == "__main__":
     prep = Preprocess(n_classes=len(orig_classes), class_map=orig_classes)
 
     taco = Dataset("TACO", "./datasets/TACO", 28, orig_classes)
-    taco.from_raw("./datasets/TACOraw", prep.mantain, skew=True, normalize=True)
-    taco.split(val=0.15, test=0.15)
-    taco.from_raw("./datasets/TACO", prep.mantain)
-    taco.train_cnn(orig_classes, "Cnn-test", aug=False)
+    # taco.from_raw("./datasets/TACOraw", prep.mantain, skew=True, normalize=True)
+    # taco.split(val=0.15, test=0.15)
+    # taco.from_raw("./datasets/TACO", prep.mantain)
+    taco.train_cnn(orig_classes, "Cnn-test-reviewed", aug=False)

@@ -519,7 +519,7 @@ class Dataset:
         device = (
             torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu")
         )
-        model = torchvision.models.detection.fasterrcnn_resnet50_fpn(
+        model = torchvision.models.detection.fasterrcnn_resnet50_fpn_v2(
             min_size=300, max_size=640, pretrained=True
         )
         num_classes = len(labeled_classes)
@@ -528,16 +528,16 @@ class Dataset:
         model.to(device)
 
         num_epochs = 100
-        BATCH_SIZE = 8
+        BATCH_SIZE = 4
         OUTPUT_DIR = "test"
         loss_dict = {"train_loss": [], "valid_loss": []}
 
         # construct an optimizer
         params = [p for p in model.parameters() if p.requires_grad]
-        # optimizer = torch.optim.SGD(
-        #     params, lr=LR, momentum=LR_MOMENTUM, weight_decay=LR_DECAY_RATE
-        # )
-        optimizer = torch.optim.Adam(params)
+        optimizer = torch.optim.SGD(
+            params, lr=0.01, momentum=0.937, weight_decay=0.0005
+        )
+        # optimizer = torch.optim.Adam(params)
 
         # create a train- and validation-dataset with our vehicleDataset
         dataset = trashDataset(
@@ -595,12 +595,7 @@ class Dataset:
             # Svae the model ckpt after every epoch
             ckpt_file_name = f"{OUTPUT_DIR}/epoch_{epoch+1}_model.pth"
             torch.save(
-                {
-                    "epoch": epoch + 1,
-                    "model_state_dict": model.state_dict(),
-                    "optimizer_state_dict": optimizer.state_dict(),
-                    "loss_dict": loss_dict,
-                },
+                model,
                 ckpt_file_name,
             )
 
@@ -681,17 +676,18 @@ Function to plot training and valdiation losses and save them in `output_dir'
 
 
 def plot_loss(train_loss, valid_loss):
-    figure_1, train_ax = plt.subplots()
-    figure_2, valid_ax = plt.subplots()
+    # figure_1, train_ax = plt.subplots()
+    # figure_2, valid_ax = plt.subplots()
 
-    train_ax.plot(train_loss, color="blue")
-    train_ax.set_xlabel("Iteration")
-    train_ax.set_ylabel("Training Loss")
+    # train_ax.plot(train_loss, color="blue")
+    # train_ax.set_xlabel("Iteration")
+    # train_ax.set_ylabel("Training Loss")
 
-    valid_ax.plot(valid_loss, color="red")
-    valid_ax.set_xlabel("Iteration")
-    valid_ax.set_ylabel("Validation loss")
+    # valid_ax.plot(valid_loss, color="red")
+    # valid_ax.set_xlabel("Iteration")
+    # valid_ax.set_ylabel("Validation loss")
 
-    figure_1.savefig(f"test/train_loss.png")
-    figure_2.savefig(f"test/valid_loss.png")
-    plt.close()
+    # figure_1.savefig(f"test/train_loss.png")
+    # figure_2.savefig(f"test/valid_loss.png")
+    # plt.close()
+    pass
